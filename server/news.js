@@ -30,6 +30,7 @@ const parser = new Parser({
   customFields: { item: [["media:thumbnail", "thumb"]] },
 });
 const cache = new Map();
+export const articleText = new Map();
 
 async function load({ source, url }) {
   const hit = cache.get(url);
@@ -45,6 +46,15 @@ async function load({ source, url }) {
       image: i.thumb?.$?.url ?? null,
       date: i.isoDate ?? null,
     }));
+  for (const i of feed.items) {
+    const raw = i["content:encoded"] || i.content || i.contentSnippet || "";
+    const text = raw
+      .replace(/<[^>]*>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 6000);
+    articleText.set(i.link, { title: i.title, text });
+  }
   cache.set(url, { at: Date.now(), items });
   return items;
 }

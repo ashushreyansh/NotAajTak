@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { CATEGORIES, parseCommand } from './commands.js';
 import Page from './Pages.jsx';
+import AiButtons from './AiButtons.jsx';
 
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 const HELP = 'Try: "latest AI news", "what\'s up with OpenAI", "news from BBC", "open article number 2", "read the headlines", "stop", "go back".';
@@ -118,6 +119,7 @@ export default function App() {
               <small>{i + 1} · {a.source}{a.date && ` · ${new Date(a.date).toDateString()}`}</small>
               <h2><a href={a.url} target="_blank" rel="noreferrer">{a.title}</a></h2>
               <p>{a.description}</p>
+              <AiButtons url={a.url} />
             </article>
           ))}
         </div>
