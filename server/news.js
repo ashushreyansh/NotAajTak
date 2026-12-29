@@ -1,4 +1,5 @@
 import Parser from "rss-parser";
+import { group, rank } from "./group.js";
 
 const bbc = (path) => ({
   source: "BBC",
@@ -64,6 +65,10 @@ export async function newsHandler(req, res) {
   const category = params.get("category");
   const source = params.get("source")?.toLowerCase();
   const q = params.get("q")?.toLowerCase().slice(0, 80);
+  const reads = params
+    .getAll("read")
+    .slice(0, 10)
+    .map((t) => t.slice(0, 200));
 
   let feeds = Object.hasOwn(FEEDS, category)
     ? FEEDS[category]
@@ -74,6 +79,7 @@ export async function newsHandler(req, res) {
     feeds = feeds.filter((f) =>
       f.source.toLowerCase().replace(/\s/g, "").includes(source),
     );
+  if (reads.length) feeds = Object.values(FEEDS).flat();
 
   const results = await Promise.allSettled(feeds.map(load));
   results.forEach(
@@ -91,11 +97,14 @@ export async function newsHandler(req, res) {
     .filter((a) => !match || match.test(`${a.title} ${a.description}`))
     .filter((a) => !seen.has(a.url) && seen.add(a.url))
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
-    .slice(0, 20);
+    .slice(0, reads.length ? 50 : 20);
 
+  const picked = reads.length
+    ? (await rank(articles, reads)).slice(0, 20)
+    : articles;
   const failed =
     feeds.length > 0 && results.every((r) => r.status === "rejected");
   res.statusCode = failed ? 502 : 200;
   res.setHeader("Content-Type", "application/json");
-  res.end(JSON.stringify({ articles }));
+  res.end(JSON.stringify({ articles: await group(picked) }));
 }
