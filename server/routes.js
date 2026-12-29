@@ -4,6 +4,7 @@ import { askHandler } from "./ask.js";
 import { briefHandler } from "./brief.js";
 import { checkHandler } from "./check.js";
 import { allow } from "./limit.js";
+import "./retry.js";
 
 const routes = {
   "/api/news": newsHandler,
