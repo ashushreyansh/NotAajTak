@@ -4,12 +4,14 @@ import { newsHandler } from "./server/news.js";
 import { aiHandler } from "./server/ai.js";
 import { askHandler } from "./server/ask.js";
 import { briefHandler } from "./server/brief.js";
+import { checkHandler } from "./server/check.js";
 
 const routes = {
   "/api/news": newsHandler,
   "/api/ai": aiHandler,
   "/api/ask": askHandler,
   "/api/brief": briefHandler,
+  "/api/check": checkHandler,
 };
 const addRoutes = (server) => {
   for (const [path, handler] of Object.entries(routes))
@@ -22,10 +24,9 @@ const api = {
 };
 
 export default defineConfig(({ mode }) => {
-  process.env.GEMINI_API_KEY ??= loadEnv(
-    mode,
-    process.cwd(),
-    "",
-  ).GEMINI_API_KEY;
+  const env = loadEnv(mode, process.cwd(), "");
+  for (const key of ["GEMINI_API_KEY", "TAVILY_API_KEY", "FACTCHECK_API_KEY"]) {
+    if (env[key]) process.env[key] ??= env[key];
+  }
   return { plugins: [react(), api] };
 });
