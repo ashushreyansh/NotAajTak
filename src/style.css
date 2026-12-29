@@ -1,0 +1,84 @@
+body {
+    margin: 0;
+    background: whitesmoke;
+    color: #111;
+    font-family: system-ui, sans-serif;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 16px;
+}
+
+header,
+nav,
+form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+header h1 {
+    margin-right: auto;
+}
+
+button,
+input {
+    font: inherit;
+    padding: 8px 14px;
+    border: 1px solid #888;
+    border-radius: 8px;
+    background: #fff;
+}
+
+button {
+    cursor: pointer;
+}
+
+nav button {
+    text-transform: capitalize;
+}
+
+[aria-current] {
+    border-color: #22289a;
+    font-weight: 600;
+}
+
+input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+article {
+    background: #fff;
+    padding: 14px;
+    border-radius: 10px;
+    border-bottom: 8px solid transparent;
+    box-shadow: 0 1px 6px #0002;
+}
+
+article.active {
+    border-bottom-color: #22289a;
+}
+
+article img {
+    width: 100%;
+    border-radius: 6px;
+}
+
+h2 {
+    font-size: 1.1rem;
+}
+
+a {
+    color: inherit;
+}
