@@ -27,20 +27,7 @@ export default function Briefing() {
   }
 
   return (
-    <details
-      style={{
-        position: "fixed",
-        left: 16,
-        bottom: 16,
-        maxWidth: "min(360px, calc(100vw - 56px))",
-        maxHeight: "70vh",
-        overflow: "auto",
-        background: "#fff",
-        border: "1px solid #888",
-        borderRadius: 10,
-        padding: 12,
-      }}
-    >
+    <details className="dock dock-left">
       <summary>Audio briefing</summary>
       <button onClick={create} disabled={busy}>
         {busy ? "Preparing…" : "Play briefing"}

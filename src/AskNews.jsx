@@ -22,20 +22,7 @@ export default function AskNews() {
   }
 
   return (
-    <details
-      style={{
-        position: "fixed",
-        right: 16,
-        bottom: 16,
-        width: "min(360px, calc(100vw - 56px))",
-        maxHeight: "70vh",
-        overflow: "auto",
-        background: "#fff",
-        border: "1px solid #888",
-        borderRadius: 10,
-        padding: 12,
-      }}
-    >
+    <details className="dock dock-right">
       <summary>Ask the news</summary>
       <form onSubmit={ask}>
         <input
